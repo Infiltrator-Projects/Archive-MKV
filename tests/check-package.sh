@@ -5,8 +5,8 @@ set -euo pipefail
 export LC_ALL=C
 cd "$(dirname "$0")/.."
 readonly pkg=archive-mkv version=$(<VERSION)
-readonly directory='/System/Resources/DataTypes/Archives'
-readonly target="$directory/archive-mkv.so"
+readonly directory='/System/Libraries/Archives'
+readonly target="$directory/MKV.so"
 portable="dist/${pkg}_${version}_amd64.deb"
 run="dist/archive-mkv-$version-native-installer.run"
 work=$(mktemp -d)
@@ -36,7 +36,7 @@ for kind in portable aggressive; do
     [[ $(dpkg-deb -f "$deb" X-Infiltrator-Source-Revision) == "$(git rev-parse HEAD)" ]]
     [[ $(dpkg-deb -f "$deb" X-Infiltrator-Native-Profile) == "$kind" ]]
     [[ -z $(dpkg-deb -f "$deb" Depends Pre-Depends Recommends Suggests Enhances Provides Replaces Conflicts Breaks) ]]
-    [[ ${target##*/} == "$pkg.so" ]]
+    [[ $target == "/System/Libraries/Archives/MKV.so" ]]
     dpkg-deb -e "$deb" "$work/control-$kind"
     [[ $(find "$work/control-$kind" -mindepth 1 -printf '%P\n') == control ]]
     dpkg-deb --fsys-tarfile "$deb" | tar --numeric-owner -tvf - > "$work/contents"
