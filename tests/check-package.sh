@@ -6,7 +6,7 @@ export LC_ALL=C
 cd "$(dirname "$0")/.."
 readonly pkg=infiltrator-archive-mkv version=$(<VERSION)
 readonly directory='/System/Resources/DataTypes/Archives'
-readonly target="$directory/sample-archive-mkv.so"
+readonly target="$directory/archive-mkv.so"
 portable="dist/${pkg}_${version}_amd64.deb"
 run="dist/archive-mkv-$version-native-installer.run"
 work=$(mktemp -d)
